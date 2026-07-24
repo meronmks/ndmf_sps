@@ -17,6 +17,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+## [0.0.0-beta.6] - 2026-07-24
+
+### Added
+
+### Changed
+
+### Removed
+
+### Fixed
+- SPS2(VRCFury 1.1349.0以降)で旧SPSシェーダーが存在しない場合Plugの処理をスキップし、NDMFエラーコンソールに通知する
+- VRCFuryが存在しない場合Plugの処理をスキップし、NDMFエラーコンソールに通知する
+
+### Security
+
 ## [0.0.0-beta.5] - 2026-06-20
 
 ### Added
@@ -45,6 +59,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - VRCFury v1.1229.0以降で必要となるSPSのパラメータを追加 by @Narazaka in [#6]
 
 [Unreleased]: https://github.com/meronmks/ndmf_sps/compare/v0.0.0-beta.4...HEAD
+[0.0.0-beta.6]: https://github.com/meronmks/ndmf_sps/releases/tag/v0.0.0-beta.6
 [0.0.0-beta.5]: https://github.com/meronmks/ndmf_sps/releases/tag/v0.0.0-beta.5
 [0.0.0-beta.4]: https://github.com/meronmks/ndmf_sps/releases/tag/v0.0.0-beta.4
 [#5]: https://github.com/meronmks/ndmf_sps/pull/5
