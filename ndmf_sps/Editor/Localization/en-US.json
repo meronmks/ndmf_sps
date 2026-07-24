@@ -3,6 +3,7 @@
 
   "inspector.common.commonInfoMes": "For SPS to work properly, set the Pixel Lights setting in VRChat to High.\nIn VRChat settings, set Settings > Graphics > Advanced > Pixel Lights to High.",
   "inspector.common.plugWarnMes": "To use Plug, VRCFury is required. If it does not exist, it will be built at build time with an error.",
+  "inspector.plug.sps2NotSupported": "VRCFury 1.1349.0 and later (SPS2) is not supported yet. If you build in this state, Plug processing will be skipped. Please downgrade VRCFury to 1.1348.0 or earlier.",
   "inspector.common.enableDeformation": "Enable deformation",
   "inspector.common.enableDepthAnimations": "Enable depth actions",
   "inspector.common.depthActions": "Actions",
@@ -54,5 +55,10 @@
   "ndmf.console.plug.failedToConfigureRenderer": "Failed to configure renderer",
   "ndmf.console.plug.unknowRendererType": "Unknown renderer type",
   "ndmf.console.plug.missingMesh": "Missing mesh",
+  "ndmf.console.plug.vrcfuryNotFound": "VRCFury is not installed. VRCFury is required to use Plug. Plug processing was skipped.",
+  "ndmf.console.plug.spsShaderNotFound": "Could not find VRCFury's SPS shader files (sps_main.cginc / sps_props.cginc) required for SPS deformation. VRCFury 1.1349.0 and later (SPS2) is not supported yet. Plug processing was skipped. Please downgrade VRCFury to 1.1348.0 or earlier.",
+  "ndmf.console.shader.vanillaCompileError": "The original (vanilla) shader itself has a compile error.\n{0}:{1} {2}",
+  "ndmf.console.shader.patchedError": "The shader appears to be already SPS-patched. Skipping.",
+  "ndmf.console.shader.readFileError": "Failed to find the source file for the shader.",
   "ndmf.console.contact.maximumlimit": "The number of Contact components exceeds the maximum value (256). Current value: {0}\nPlease consider reducing the number of Plugs or Sockets."
 }

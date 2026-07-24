@@ -15,6 +15,12 @@ namespace com.meronmks.ndmfsps
             Localization.SelectLanguageGUI();
             CommonGUI.ShowCommonHelpBox();
             EditorGUILayout.HelpBox(Localization.S("inspector.common.plugWarnMes"), MessageType.Warning);
+
+            // VRCFury 1.1349.0以降(SPS2)は未対応。旧SPSシェーダーが無い場合に警告する。
+            if (ShaderPatcher.GetSpsSupportStatus() == ShaderPatcher.SpsSupportStatus.Sps2NotSupported)
+            {
+                EditorGUILayout.HelpBox(Localization.S("inspector.plug.sps2NotSupported"), MessageType.Error);
+            }
             EditorGUILayout.Separator();
 
             var pAutomaticallyFindMesh = serializedObject.FindProperty(nameof(Plug.automaticallyFindMesh));

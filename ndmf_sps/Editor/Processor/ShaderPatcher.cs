@@ -15,7 +15,35 @@ namespace com.meronmks.ndmfsps
     internal static class ShaderPatcher
     {
         private const string SPS_FOLDER_GUID = "6cf9adf85849489b97305dfeecc74768";
-        
+
+        /// <summary>
+        /// VRCFuryのSPS対応状況。
+        /// </summary>
+        internal enum SpsSupportStatus
+        {
+            /// <summary>旧SPS(〜VRCFury 1.1348.0)が利用可能</summary>
+            Supported,
+            /// <summary>VRCFury未インストール(SPSフォルダのGUIDが解決できない)</summary>
+            VRCFuryNotFound,
+            /// <summary>VRCFury 1.1349.0以降(SPS2)。旧SPSシェーダーが存在せず未対応</summary>
+            Sps2NotSupported,
+        }
+
+        /// <summary>
+        /// VRCFuryのSPSシェーダーが利用可能かを判定する。
+        /// SPS変形は旧SPS(sps_main.cginc / sps_props.cginc)にのみ対応しているため、
+        /// VRCFury未インストールやSPS2(1.1349.0以降)では利用不可となる。
+        /// </summary>
+        internal static SpsSupportStatus GetSpsSupportStatus()
+        {
+            var pathToSps = AssetDatabase.GUIDToAssetPath(SPS_FOLDER_GUID);
+            if (string.IsNullOrWhiteSpace(pathToSps)) return SpsSupportStatus.VRCFuryNotFound;
+
+            var legacyAvailable = File.Exists($"{pathToSps}/sps_main.cginc")
+                                  && File.Exists($"{pathToSps}/sps_props.cginc");
+            return legacyAvailable ? SpsSupportStatus.Supported : SpsSupportStatus.Sps2NotSupported;
+        }
+
         public static (Shader, int) Patch(Shader shader, string parentHash = null)
         {
             var testMat = new Material(shader);
