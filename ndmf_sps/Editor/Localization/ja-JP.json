@@ -3,6 +3,7 @@
 
   "inspector.common.commonInfoMes": "SPSを正しく動作させるにはVRChatの [ピクセルライト数] 設定が [高] に設定してください。\nVRChat設定の [設定] > [グラフィックス] > [詳細設定] > [ピクセルライト数] を [高] に設定してください。",
   "inspector.common.plugWarnMes": "Plugを利用するにはVRCFuryが必要です。存在しない場合ビルド時にエラーとなります。",
+  "inspector.plug.sps2NotSupported": "VRCFury 1.1349.0以降(SPS2)は現在未対応です。この状態でビルドするとPlugの処理はスキップされます。VRCFuryを1.1348.0以前にダウングレードしてください。",
   "inspector.common.enableDeformation": "変形を有効にする",
   "inspector.common.enableDepthAnimations": "位置によるアクションを有効にする",
   "inspector.common.depthActions": "アクション一覧",
@@ -54,5 +55,10 @@
   "ndmf.console.plug.failedToConfigureRenderer": "Rendererの設定に失敗しました",
   "ndmf.console.plug.unknowRendererType": "不明なRendererの種類です",
   "ndmf.console.plug.missingMesh": "Meshが見つかりません",
+  "ndmf.console.plug.vrcfuryNotFound": "VRCFuryがインストールされていません。Plugの利用にはVRCFuryが必要です。Plugの処理をスキップしました。",
+  "ndmf.console.plug.spsShaderNotFound": "SPS変形に必要なVRCFuryのSPSシェーダー(sps_main.cginc / sps_props.cginc)が見つかりませんでした。VRCFury 1.1349.0以降(SPS2)は現在未対応です。Plugの処理をスキップしました。VRCFuryを1.1348.0以前にダウングレードしてください。",
+  "ndmf.console.shader.vanillaCompileError": "元のシェーダー自体にコンパイルエラーがあります。\n{0}:{1} {2}",
+  "ndmf.console.shader.patchedError": "シェーダーは既にSPSパッチ済みのようです。処理をスキップします。",
+  "ndmf.console.shader.readFileError": "シェーダーのソースファイルが見つかりませんでした。",
   "ndmf.console.contact.maximumlimit": "Contactコンポーネントの数が最大値(256)を超えてます。現在値:{0}\nPlugまたはSocketを減らせないか検討してください。"
 }

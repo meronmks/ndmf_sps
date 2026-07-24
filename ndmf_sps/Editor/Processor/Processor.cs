@@ -25,6 +25,10 @@ namespace com.meronmks.ndmfsps
         private static Plug[] plugs;
         private static Dictionary<Socket, Transform> socketBakeRoots;
 
+        // VRCFury 1.1349.0以降(SPS2)で旧SPSシェーダーが検出できない場合に true。
+        // この場合Plugの処理をスキップする。
+        private static bool skipPlugs;
+
         internal static readonly string[] selfContacts =
         {
             "Hand",
@@ -51,6 +55,17 @@ namespace com.meronmks.ndmfsps
         {
             sockets = ctx.AvatarRootObject.GetComponentsInChildren<Socket>(true);
             plugs = ctx.AvatarRootObject.GetComponentsInChildren<Plug>(true);
+
+            // Plugの利用にはVRCFuryの旧SPSが必要。利用できない場合はPlug処理をスキップし、
+            // 原因(VRCFury未インストール / SPS2)に応じたメッセージをNDMFエラーコンソールに通知する。
+            var spsStatus = ShaderPatcher.GetSpsSupportStatus();
+            skipPlugs = plugs.Length > 0 && spsStatus != ShaderPatcher.SpsSupportStatus.Supported;
+            if (skipPlugs)
+            {
+                NDMFConsole.LogError(spsStatus == ShaderPatcher.SpsSupportStatus.VRCFuryNotFound
+                    ? "ndmf.console.plug.vrcfuryNotFound"
+                    : "ndmf.console.plug.spsShaderNotFound");
+            }
         }
         
         internal static void CreateComponent(BuildContext ctx)
@@ -75,7 +90,10 @@ namespace com.meronmks.ndmfsps
                 }
                 SocketProcessor.CreateAutoDistance(ctx, bakeRoot, socket);
             }
-            
+
+            // SPS2(VRCFury 1.1349.0以降)ではPlug処理をスキップする
+            if (skipPlugs) return;
+
             foreach (var plug in plugs)
             {
                 var size = PlugProcessor.GetWorldSize(plug);
@@ -190,7 +208,10 @@ namespace com.meronmks.ndmfsps
 
                 SocketProcessor.CreateActiveAnimations(ctx, socket, socket.activeAnimationActions, socketBakeRoots[socket]);
             }
-            
+
+            // SPS2(VRCFury 1.1349.0以降)ではPlug処理をスキップする
+            if (skipPlugs) return;
+
             foreach (var plug in plugs)
             {
                 int i = 0;
